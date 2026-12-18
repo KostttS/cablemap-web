@@ -32,17 +32,16 @@
     header{padding:22px clamp(24px,5vw,60px);background:#092646;color:#fff}.brand{font-size:24px;font-weight:850;letter-spacing:-.9px;color:#fff;text-decoration:none}.brand span{color:#70e5da}
     main{display:grid;place-items:center;padding:28px 18px;min-width:0}.card{width:min(100%,520px);border:1px solid #d9e3ee;background:white;border-radius:24px;text-align:center;padding:clamp(24px,6vw,48px);box-shadow:0 20px 60px #102d5510}
     .symbol{width:76px;height:76px;border-radius:50%;margin:0 auto 24px;display:grid;place-items:center;background:#e7f2fd;color:#176cca;font-size:45px;font-weight:600;line-height:1}.confirmed .symbol{background:#e0f6ec;color:#14764b}.error .symbol{background:#fceae8;color:#a32929}
-    h1{font-size:clamp(25px,5vw,34px);line-height:1.2;letter-spacing:-.6px;margin:0 0 14px;color:#102d55}p{margin:0 0 24px;color:#53697e}.button{display:inline-block;background:#176cca;color:#fff;border-radius:10px;font-weight:700;padding:12px 23px;text-decoration:none}.support{display:block;margin-top:22px;color:#53697e;font-size:13px}.support a{color:#176cca}footer{text-align:center;font-size:13px;padding:18px;color:#53697e}a:focus-visible{outline:3px solid #70e5da;outline-offset:4px}
+    h1{font-size:clamp(25px,5vw,34px);line-height:1.2;letter-spacing:-.6px;margin:0 0 14px;color:#102d55}p{margin:0;color:#53697e}.confirmed .support{display:none}.support{display:block;margin-top:22px;color:#53697e;font-size:13px}.support a{color:#176cca}footer{text-align:center;font-size:13px;padding:18px;color:#53697e}a:focus-visible{outline:3px solid #70e5da;outline-offset:4px}
   </style>
 </head>
 <body>
-  <header><a class="brand" href="./">Cable<span>Map</span></a></header>
+  <header><span class="brand">Cable<span>Map</span></span></header>
   <main>
     <section class="card" id="card" aria-labelledby="title">
       <div class="symbol" id="symbol" aria-hidden="true">i</div>
       <h1 id="title">Return to CableMap</h1>
       <p id="message">Open the CableMap app and sign in with your email and password. If you have not confirmed your email yet, use the verification link in your inbox.</p>
-      <a class="button" href="./">CableMap website</a>
       <span class="support">Need help? <a href="mailto:cabelmap.app@gmail.com">Contact support</a></span>
       <noscript><p>JavaScript is disabled. If you have just used your confirmation link, return to the app and try signing in.</p></noscript>
     </section>
@@ -50,7 +49,7 @@
   <footer>CableMap &copy; 2026</footer>
   <script>
   const messages = {
-    confirmed: ['✓','Email successfully verified','Your email has been confirmed. Return to the CableMap app and sign in with your email and password.'],
+    confirmed: ['✓','Email successfully verified','You can now close this page. Return to the CableMap app and sign in with your email and password.'],
     error: ['!','Verification link could not be completed','The link may have expired or already been used. Try signing in to CableMap. If your email is not confirmed, request a new confirmation email.'],
     recovery: ['i','Password recovery','This page does not reset your password. Please use the password recovery option in the CableMap app or contact support.'],
     return: ['i','Continue in CableMap','Return to the CableMap app and sign in with your email and password. If you cannot sign in, contact support.']
