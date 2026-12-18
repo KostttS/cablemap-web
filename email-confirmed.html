@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#092646">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>CableMap — Email confirmation</title>
+  <script>
+  // Do not persist, transmit, or display authentication credentials.
+  const authResult = (() => {
+    const query = new URLSearchParams(location.search);
+    const hash = new URLSearchParams(location.hash.slice(1));
+    const get = k => hash.get(k) || query.get(k);
+    const type = get('type');
+    const error = get('error') || get('error_code') || get('error_description');
+    const code = get('code');
+    const token = get('access_token');
+    let state = 'neutral';
+    if (error) state = 'error';
+    else if (type === 'recovery') state = 'recovery';
+    else if (token && ['signup', 'email', 'invite', 'email_change'].includes(type)) state = 'confirmed';
+    else if (code || token) state = 'return';
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+    return state;
+  })();
+  </script>
+  <style>
+    *{box-sizing:border-box} html{color-scheme:light}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;background:#f4f7fb;color:#183048;font:16px/1.6 system-ui,-apple-system,sans-serif}
+    header{padding:22px clamp(24px,5vw,60px);background:#092646;color:#fff}.brand{font-size:24px;font-weight:850;letter-spacing:-.9px;color:#fff;text-decoration:none}.brand span{color:#70e5da}
+    main{display:grid;place-items:center;padding:28px 18px;min-width:0}.card{width:min(100%,520px);border:1px solid #d9e3ee;background:white;border-radius:24px;text-align:center;padding:clamp(24px,6vw,48px);box-shadow:0 20px 60px #102d5510}
+    .symbol{width:76px;height:76px;border-radius:50%;margin:0 auto 24px;display:grid;place-items:center;background:#e7f2fd;color:#176cca;font-size:45px;font-weight:600;line-height:1}.confirmed .symbol{background:#e0f6ec;color:#14764b}.error .symbol{background:#fceae8;color:#a32929}
+    h1{font-size:clamp(25px,5vw,34px);line-height:1.2;letter-spacing:-.6px;margin:0 0 14px;color:#102d55}p{margin:0 0 24px;color:#53697e}.button{display:inline-block;background:#176cca;color:#fff;border-radius:10px;font-weight:700;padding:12px 23px;text-decoration:none}.support{display:block;margin-top:22px;color:#53697e;font-size:13px}.support a{color:#176cca}footer{text-align:center;font-size:13px;padding:18px;color:#53697e}a:focus-visible{outline:3px solid #70e5da;outline-offset:4px}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="./">Cable<span>Map</span></a></header>
+  <main>
+    <section class="card" id="card" aria-labelledby="title">
+      <div class="symbol" id="symbol" aria-hidden="true">i</div>
+      <h1 id="title">Return to CableMap</h1>
+      <p id="message">Open the CableMap app and sign in with your email and password. If you have not confirmed your email yet, use the verification link in your inbox.</p>
+      <a class="button" href="./">CableMap website</a>
+      <span class="support">Need help? <a href="mailto:cabelmap.app@gmail.com">Contact support</a></span>
+      <noscript><p>JavaScript is disabled. If you have just used your confirmation link, return to the app and try signing in.</p></noscript>
+    </section>
+  </main>
+  <footer>CableMap &copy; 2026</footer>
+  <script>
+  const messages = {
+    confirmed: ['✓','Email successfully verified','Your email has been confirmed. Return to the CableMap app and sign in with your email and password.'],
+    error: ['!','Verification link could not be completed','The link may have expired or already been used. Try signing in to CableMap. If your email is not confirmed, request a new confirmation email.'],
+    recovery: ['i','Password recovery','This page does not reset your password. Please use the password recovery option in the CableMap app or contact support.'],
+    return: ['i','Continue in CableMap','Return to the CableMap app and sign in with your email and password. If you cannot sign in, contact support.']
+  };
+  if (messages[authResult]) {
+    const [symbol,title,message] = messages[authResult];
+    document.getElementById('card').classList.add(authResult);
+    document.getElementById('symbol').textContent = symbol;
+    document.getElementById('title').textContent = title;
+    document.getElementById('message').textContent = message;
+  }
+  </script>
+</body>
+</html>
