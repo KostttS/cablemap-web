@@ -3,18 +3,25 @@
   'use strict';
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true || navigator.webdriver) return;
   const pages = {
-    '': 'home', 'index.html': 'home', 'he.html': 'he', 'launch.html': 'launch',
+    '': 'home', 'index.html': 'home', 'he.html': 'he', 'fr.html': 'home', 'sv.html': 'home', 'launch.html': 'launch',
     'guides/structured-cabling-documentation.html':'structured_cabling',
     'guides/patch-panel-port-mapping.html':'patch_panel',
     'guides/offline-cable-mapping.html':'offline',
-    'guides/free-cable-mapping-software.html':'free_mapping'
+    'guides/free-cable-mapping-software.html':'free_mapping',
+    'guides/netzwerkdokumentation-uebergabe-checkliste.html':'structured_cabling',
+    'guides/netwerkbekabeling-oplevering-checklist.html':'structured_cabling',
+    'guides/natverksdokumentation-patchpanel-portar.html':'patch_panel',
+    'guides/nettverksdokumentasjon-endringer-ekom.html':'structured_cabling',
+    'guides/yleiskaapelointi-dokumentointi-huolto.html':'structured_cabling',
+    'guides/datakabling-dokumentation-aflevering.html':'structured_cabling',
+    'guides/five-outlet-field-checklist.html':'structured_cabling'
   };
   if (location.origin !== 'https://kosttts.github.io' ||
       !location.pathname.startsWith('/cablemap-web/')) return;
   const page = pages[location.pathname.slice('/cablemap-web/'.length)];
   if (!page) return;
   const params = new URLSearchParams(location.search);
-  const known = {facebook:'facebook',fb:'facebook',instagram:'instagram',ig:'instagram',linkedin:'linkedin',threads:'threads',telegram:'telegram',email:'email',gmail:'email',google:'google',bing:'bing'};
+  const known = {facebook:'facebook',fb:'facebook',instagram:'instagram',ig:'instagram',linkedin:'linkedin',threads:'threads',telegram:'telegram',email:'email',gmail:'email',b2b_email:'email',google:'google',bing:'bing'};
   const domainMatches = (host, domain) => host === domain || host.endsWith('.' + domain);
   function source() {
     if (params.get('cm_analytics_test') === '1') return 'test';
